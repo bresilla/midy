@@ -13,7 +13,7 @@
 
   outputs =
     { nixpkgs, flake-utils, ... }:
-    flake-utils.lib.eachDefaultSystem (
+    flake-utils.lib.eachSystem [ "x86_64-linux" "aarch64-linux" ] (
       system:
       let
         pkgs = import nixpkgs { inherit system; };
@@ -52,8 +52,6 @@
           default = midy;
           inherit midy;
         };
-        # What build.bresilla.com builds and pins: Linux only, as it has no macOS builder.
-        release = if pkgs.stdenv.hostPlatform.isLinux then { inherit midy; } else { };
         apps.default = flake-utils.lib.mkApp { drv = midy; };
         apps.midy = flake-utils.lib.mkApp { drv = midy; };
         checks.midy = midy;

@@ -6,6 +6,7 @@ muros.cache = {
     default = "bresilla",
     pin = true,
     pin_name = "{name}-{system}",
+    no_pin = { "default" },
 }
 
-muros.recipe { name = "release", attribute = "release" }
+muros.recipe { name = "release", attribute = "packages" }
