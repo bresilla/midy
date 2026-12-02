@@ -1,7 +1,7 @@
--- build.bresilla.com builds each v* release and pins it in the bresilla cache.
+-- build.bresilla.com builds each release tag and pins it in the bresilla cache.
 local muros = require("muros")
 
-muros.trigger = { mode = "tag", branches = { "main" }, tags = { "v*" }, manual = true }
+muros.trigger = { mode = "tag", branches = { "main" }, tags = { "[0-9]*" }, manual = true }
 muros.cache = {
     default = "bresilla",
     pin = true,
